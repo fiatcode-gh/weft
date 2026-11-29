@@ -158,7 +158,7 @@ otherwise `runtime/debug.BuildInfo` fills it in for `go install` users.
 
 Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`: it vets and tests,
 then GoReleaser (`.goreleaser.yaml`) builds linux/darwin amd64/arm64 binaries
-with `main.Version` set to the tag and `main.crashDSN` set from the `SENTRY_DSN` repository secret, and publishes a GitHub Release. Without the secret the value is empty and reporting is off. The release
+with `main.Version` set to the tag and `main.crashDSN` set from the `SENTRY_DSN` repository variable, and publishes a GitHub Release. Without the variable the value is empty and reporting is off. The release
 notes are the tag's `## [X.Y.Z]` section of `CHANGELOG.md`; the workflow fails
 before publishing when that section is missing, so rename `## [Unreleased]`
 before tagging.

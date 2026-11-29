@@ -65,8 +65,9 @@ dependency.
    in the file, so it neither asks nor appends a duplicate key.
 8. **Release.** `.goreleaser.yaml` passes
    `-X main.crashDSN={{ envOrDefault "SENTRY_DSN" "" }}`, and the release step
-   gets the repository secret `SENTRY_DSN`, which Actions masks. Without the
-   secret (a fork, a local snapshot) the build succeeds with reporting off.
+   gets the repository variable `SENTRY_DSN` (not a secret: the DSN is public in
+   every release binary, see Traps). Without the variable (a fork, a local
+   snapshot) the build succeeds with reporting off.
    Release builds use `-trimpath`, so frames carry module paths, not runner
    paths.
 

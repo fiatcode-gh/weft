@@ -19,8 +19,8 @@ builds:
     # main.Version is what `weft -version` prints; keep the tag's "v" prefix
     # so release binaries match what `go install` users see.
     ldflags:
-      # The crash-report DSN comes from the SENTRY_DSN repository secret; empty
-      # (fork, local snapshot, missing secret) builds a binary with reporting
+      # The crash-report DSN comes from the SENTRY_DSN repository variable; empty
+      # (fork, local snapshot, missing variable) builds a binary with reporting
       # off. -trimpath keeps runner paths out of reported frames.
       - -s -w -X main.Version={{ .Tag }} -X main.crashDSN={{ envOrDefault "SENTRY_DSN" "" }}
 

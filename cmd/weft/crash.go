@@ -14,7 +14,7 @@ import (
 )
 
 // crashDSN is the crash-report endpoint. Only release builds set it:
-// -ldflags "-X main.crashDSN=…" from the SENTRY_DSN repository secret.
+// -ldflags "-X main.crashDSN=…" from the SENTRY_DSN repository variable.
 // Empty or unparsable means reporting is off.
 var crashDSN string
 
